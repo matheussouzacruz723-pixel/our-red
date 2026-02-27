@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Red Era</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background: linear-gradient(180deg,#2a0000,#7b0f14,#a4161a);
+  font-family:'Playfair Display',serif;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.enter{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:black;
+}
+
+.enter h1{
+  font-size:3rem;
+  color:#b30000;
+  letter-spacing:4px;
+}
+
+.enter button{
+  margin-top:30px;
+  padding:12px 30px;
+  background:#b30000;
+  border:none;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.enter button:hover{
+  background:#e60000;
+}
+
+.main{
+  display:none;
+  animation:fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.hero{
+  padding:60px 10px 20px;
+}
+
+.hero h2{
+  color:#cc0000;
+  font-size:2rem;
+}
+
+.counter{
+  margin-top:15px;
+  color:#e60000;
+}
+
+.slideshow{
+  position:relative;
+  width:90%;
+  max-width:400px;
+  margin:30px auto;
+  height:auto;
+}
+
+.slideshow img{
+  max-width:90%;
+  max-height:50vh;
+  width:auto;
+  height:auto;
+  border-radius:10px;
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
+
+.slideshow img.active{
+  opacity:1;
+  position:relative;
+}
+
+.quote{
+  margin-top:15px;
+  font-style:italic;
+  font-size:1.1rem;
+  color:#ff9999;
+  opacity:0;
+  transition:opacity 0.5s ease;
+}
+
+.elogio{
+  margin-top:8px;
+  font-weight:bold;
+  font-size:1rem;
+  color:#ff4d4d;
+  opacity:0;
+  transition:opacity 0.5s ease;
+}
+
+/* Flocos de neve */
+.neve{
+  position:fixed;
+  top:-10px;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:0.7;
+  animation:cair linear infinite;
+}
+
+@keyframes cair{
+  to{
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="enter" id="enter">
+  <h1>OUR RED ERA</h1>
+  <button onclick="start()">Enter</button>
+</div>
+
+<div class="main" id="main">
+
+<section class="hero">
+  <h2>Love is burning red.</h2>
+  <div class="counter" id="counter"></div>
+</section>
+
+<div class="slideshow">
+  <img src="fotos/foto1.jpeg" class="active">
+  <img src="fotos/foto2.jpeg">
+  <img src="fotos/foto3.jpeg">
+  <img src="fotos/foto4.jpeg">
+  <img src="fotos/foto5.jpeg">
+  <img src="fotos/foto6.jpeg">
+  <img src="fotos/foto7.jpeg">
+  <img src="fotos/foto8.jpeg">
+  <img src="fotos/foto9.jpeg">
+  <img src="fotos/foto10.jpeg">
+  <img src="fotos/foto11.jpeg">
+  <img src="fotos/foto12.jpeg">
+  <img src="fotos/foto13.jpeg">
+</div>
+
+<div class="quote" id="quote"></div>
+<div class="elogio" id="elogio"></div>
+
+<div class="final-message" id="finalMessage">
+And if it burns… let it burn bright.
+</div>
+
+</div>
+
+<script>
+function start(){
+  document.getElementById("enter").style.display="none";
+  document.getElementById("main").style.display="block";
+  startCounter();
+  startSnow();
+  startSlidesAndQuotes();
+}
+
+/* Contador de dias até hoje */
+const startDate = new Date("2024-10-29");
+const today = new Date();
+let daysDiff = Math.floor((today - startDate) / (1000*60*60*24));
+document.getElementById("counter").innerText = daysDiff + " days burning together.";
+
+function startCounter(){
+  let currentDate = new Date(startDate);
+  const counterEl = document.getElementById("counter");
+
+  const interval = setInterval(()=>{
+    if(currentDate >= today){
+      clearInterval(interval);
+      return;
+    }
+    currentDate.setDate(currentDate.getDate() + 1);
+    let diff = Math.floor((currentDate - startDate)/(1000*60*60*24));
+    counterEl.innerText = diff + " days burning together.";
+  },600);
+}
+
+/* Frases da música + elogios */
+const quotes = [
+"loving him was red.",
+"burning bright.",
+"remembering him comes in flashbacks.",
+"this love was ours.",
+"fast, wild, unforgettable.",
+"you light up my world.",
+"intense and delicate.",
+"every glance, a story.",
+"our laughter, endless.",
+"together in every heartbeat.",
+"memories wrapped in red.",
+"passion that never fades.",
+"forever burning bright."
+];
+
+const elogios = [
+"Eu amo o jeito que você tenta segurar o riso e nunca consegue.",
+"Amo como você consegue ser intensa e delicada ao mesmo tempo.",
+"Amo como você me olha como se estivesse tentando me entender por inteiro.",
+"Desde você, tudo ficou mais vivo.",
+"Mais forte, mais vermelho.",
+"Você ilumina todos os meus dias.",
+"Seu jeito é único e fascinante.",
+"A cada olhar, uma história.",
+"Seu sorriso é inesquecível.",
+"Cada momento com você é especial.",
+"Você deixa tudo mais colorido.",
+"A paixão que você transmite é eterna.",
+"Para sempre brilhando no meu coração."
+];
+
+const slides = document.querySelectorAll(".slideshow img");
+const quoteEl = document.getElementById("quote");
+const elogioEl = document.getElementById("elogio");
+let index = 0;
+
+function startSlidesAndQuotes(){
+  showSlideQuote(index);
+  setInterval(()=>{
+    index = (index + 1) % slides.length;
+    showSlideQuote(index);
+  },8000);
+}
+
+function showSlideQuote(i){
+  slides.forEach((img)=>img.classList.remove("active"));
+  slides[i].classList.add("active");
+
+  quoteEl.style.opacity = 0;
+  elogioEl.style.opacity = 0;
+
+  setTimeout(()=>{
+    quoteEl.innerText = quotes[i];
+    elogioEl.innerText = elogios[i];
+    quoteEl.style.opacity = 1;
+    elogioEl.style.opacity = 1;
+  },200);
+
+  if(i === slides.length-1){
+    document.getElementById("finalMessage").style.opacity = 1;
+  }
+}
+
+/* Flocos de neve */
+function startSnow(){
+  setInterval(()=>{
+    const floco = document.createElement("div");
+    floco.className = "neve";
+    floco.style.left = Math.random() * 100 + "vw";
+    floco.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.body.appendChild(floco);
+    setTimeout(()=>floco.remove(),10000);
+  },200);
+}
+</script>
+
+</body>
+</html>
